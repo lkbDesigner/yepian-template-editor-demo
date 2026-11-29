@@ -179,8 +179,8 @@
 .header-inner{position:relative}
 .site-header.is-scrolled::before{opacity:0}
 
-/* Yellow accent is limited to the announcement bar. */
-.announcement{--lime:#ffe34d}
+/* Blue-to-violet announcement surface; retain the existing badge accent. */
+.announcement{--lime:#ffe34d;background:linear-gradient(100deg,#adcfff 0%,#bdc3ff 48%,#ceb5ff 100%)}
 
 /* Match only the main hero title underline to the announcement yellow. */
 .hero h1 .highlight:after{background:#ffe34d}
