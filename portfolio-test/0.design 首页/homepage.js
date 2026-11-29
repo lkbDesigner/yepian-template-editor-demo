@@ -9,6 +9,7 @@
   galleryMore.addEventListener('click', () => {
     templateSheet.showModal();
     document.body.classList.add('has-template-sheet');
+    schedulePlaneCycle();
     templateSheet.querySelector('.template-sheet-body').scrollTop = 0;
   });
   templateSheet.querySelector('.template-sheet-close').addEventListener('click', () => templateSheet.close());
@@ -19,6 +20,7 @@
   });
   templateSheet.addEventListener('close', () => {
     document.body.classList.remove('has-template-sheet');
+    schedulePlaneCycle();
     galleryMore.focus({ preventScroll: true });
   });
   document.querySelector('.back-top').addEventListener('click', () => {
@@ -43,6 +45,8 @@
   const thirdPlane = hero.querySelector('.hero-preview.left');
   const heroShowcase = hero.querySelector('.hero-showcase');
   let planeHovered = false;
+  let planeVisible = true;
+  let planeAssetsReady = false;
   const planeHoldTime = 2000;
   const planeHoverDelay = 120;
   const planeCooldown = 1180;
@@ -143,7 +147,7 @@
   function schedulePlaneCycle(delay = planeHoldTime) {
     clearTimeout(planeCycleTimer);
     planeCycleTimer = null;
-    if (schemeChanging || planeHovered || document.hidden || !motionOK()) return;
+    if (schemeChanging || planeHovered || !planeVisible || !planeAssetsReady || templateSheet.open || document.hidden || !motionOK()) return;
     planeCycleTimer = setTimeout(() => {
       const nextPlane = heroPlanes.find(plane => plane.dataset.planeRank === '2');
       activateHeroPlane(nextPlane);
@@ -151,6 +155,22 @@
       schedulePlaneCycle(planeTravelTime + planeHoldTime);
     }, delay);
   }
+  const planeVisibility = new IntersectionObserver(entries => {
+    planeVisible = entries[0].isIntersecting;
+    schedulePlaneCycle();
+  });
+  planeVisibility.observe(heroShowcase);
+  // Decode both sharp and frosted textures before the first rotation.
+  const planeImages = [...hero.querySelectorAll('img')];
+  const frostImages = heroPlanes.map(plane => {
+    const image = new Image();
+    image.src = plane.dataset.frostedSrc;
+    return image;
+  });
+  Promise.allSettled([...planeImages, ...frostImages].map(image => image.decode())).then(() => {
+    planeAssetsReady = true;
+    schedulePlaneCycle();
+  });
   heroShowcase.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch') return;
     planeHovered = true;
@@ -228,21 +248,25 @@
   addEventListener('popstate', () => setHeroScheme(new URLSearchParams(location.search).get('scheme') === '2'));
   const featureCards = [...document.querySelectorAll('.feature')];
   let scheduled = false;
+  const stackValues = new WeakMap();
   function updateScroll() {
     scheduled = false;
-    header.classList.toggle('is-scrolled', heroTitle.getBoundingClientRect().bottom <= header.offsetHeight);
-    const progress = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / 650));
-    hero.style.setProperty('--hero-spread', motionOK() ? `${progress * 42}px` : '0px');
-    hero.style.setProperty('--hero-angle', motionOK() ? `${progress * 3}deg` : '0deg');
+    // Read all geometry before writing styles, avoiding layout thrashing.
+    const scrolled = heroTitle.getBoundingClientRect().bottom <= header.offsetHeight;
+    const stackEnabled = desktop.matches && motionOK();
+    const geometry = stackEnabled ? featureCards.map(card => ({
+      top: card.getBoundingClientRect().top, height: card.offsetHeight
+    })) : [];
+    const overlaps = featureCards.map((card, i) => stackEnabled && geometry[i + 1]
+      ? Math.max(0, Math.min(1, 1 - (geometry[i + 1].top - (106 + i * 9)) / geometry[i].height)) : 0);
+    header.classList.toggle('is-scrolled', scrolled);
     featureCards.forEach((card, i) => {
-      const next = featureCards[i + 1];
-      const top = 106 + i * 9;
-      const overlap = next && desktop.matches && motionOK()
-        ? Math.max(0, Math.min(1, 1 - (next.getBoundingClientRect().top - top) / card.offsetHeight)) : 0;
+      const overlap = Math.round(overlaps[i] * 1000) / 1000;
+      if (stackValues.get(card) === overlap) return;
+      stackValues.set(card, overlap);
       card.style.setProperty('--stack-scale', 1 - overlap * .045);
       card.style.setProperty('--stack-shade', overlap * .11);
     });
-
   }
   function scheduleScroll() { if (!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); } }
   addEventListener('scroll', scheduleScroll, { passive: true });
