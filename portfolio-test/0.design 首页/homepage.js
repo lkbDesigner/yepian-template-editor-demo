@@ -57,13 +57,14 @@
   let pendingPlanePoint = null;
   let planeCycleTimer = null;
   const planeMotions = new WeakMap();
+  let planeRevision = 0;
   let schemeChanging = false;
   let schemeMotions = [];
   let schemeRevision = 0;
   const planeTimings = [
-    { duration: 800, delay: 0, arc: -7 },
-    { duration: 840, delay: 130, arc: -3 },
-    { duration: 880, delay: 250, arc: 4 }
+    { duration: 900, delay: 0 },
+    { duration: 960, delay: 75 },
+    { duration: 1020, delay: 150 }
   ];
   const planeOrders = new Map([
     [defaultPlane, [defaultPlane, secondPlane, thirdPlane]],
@@ -74,28 +75,30 @@
     const order = planeOrders.get(plane);
     const animate = motionOK() &&
       !!defaultPlane.dataset.planeRank && !plane.classList.contains('is-plane-active');
+    // Capture current positions before cancelling motion, including interrupted moves.
+    const previous = animate ? heroPlanes.map(item => getComputedStyle(item).transform) : null;
+    const revision = ++planeRevision;
+    heroPlanes.forEach(item => planeMotions.get(item)?.cancel());
+    hero.classList.toggle('is-plane-switching', animate);
     if (animate) planeSwitchReadyAt = performance.now() + planeCooldown;
     heroPlanes.forEach(item => {
-      const rank = order.indexOf(item);
-      const timing = planeTimings[rank];
-      planeMotions.get(item)?.cancel();
-      if (animate) {
-        item.style.setProperty('--plane-duration', `${timing.duration}ms`);
-        item.style.setProperty('--plane-delay', `${timing.delay}ms`);
-      }
       item.classList.toggle('is-plane-active', item === plane);
-      item.dataset.planeRank = String(rank + 1);
-      if (animate && item.animate) {
-        const arc = timing.arc * Math.min(1, innerWidth / 1000);
-        // A shallow vertical arc complements the horizontal slot transition:
-        // lead first, then follow, then the outgoing card settles at the back.
-        const motion = item.animate([
-          { translate: '0px 0px', offset: 0, easing: 'cubic-bezier(.33,0,.67,1)' },
-          { translate: `0px ${arc}px`, offset: .45, easing: 'cubic-bezier(.33,0,.67,1)' },
-          { translate: '0px 0px', offset: 1 }
-        ], { duration: timing.duration, delay: timing.delay, easing: 'linear' });
-        planeMotions.set(item, motion);
-      }
+      item.dataset.planeRank = String(order.indexOf(item) + 1);
+    });
+    if (!animate) return;
+    const targets = heroPlanes.map(item => getComputedStyle(item).transform);
+    const motions = heroPlanes.map((item, index) => {
+      const timing = planeTimings[order.indexOf(item)];
+      // One continuous transform per card replaces competing CSS motion and arc motion.
+      const motion = item.animate([
+        { transform: previous[index] }, { transform: targets[index] }
+      ], { ...timing, easing: 'cubic-bezier(.28,.12,.22,1)', fill: 'backwards' });
+      planeMotions.set(item, motion);
+      return motion;
+    });
+    Promise.allSettled(motions.map(motion => motion.finished)).then(() => {
+      if (revision !== planeRevision) return;
+      hero.classList.remove('is-plane-switching');
     });
   }
   activateHeroPlane(defaultPlane);
@@ -160,14 +163,9 @@
     schedulePlaneCycle();
   });
   planeVisibility.observe(heroShowcase);
-  // Decode both sharp and frosted textures before the first rotation.
+  // Decode the current live previews before beginning automatic rotation.
   const planeImages = [...hero.querySelectorAll('img')];
-  const frostImages = heroPlanes.map(plane => {
-    const image = new Image();
-    image.src = plane.dataset.frostedSrc;
-    return image;
-  });
-  Promise.allSettled([...planeImages, ...frostImages].map(image => image.decode())).then(() => {
+  Promise.allSettled(planeImages.map(image => image.decode())).then(() => {
     planeAssetsReady = true;
     schedulePlaneCycle();
   });
@@ -207,7 +205,9 @@
     clearTimeout(planeCycleTimer);
     schemeMotions.forEach(motion => motion.cancel());
     schemeMotions = [];
+    ++planeRevision;
     heroPlanes.forEach(plane => planeMotions.get(plane)?.cancel());
+    hero.classList.remove('is-plane-switching');
     schemeChanging = animate;
     hero.classList.toggle('is-scheme-switching', animate);
     hero.dataset.heroStyle = nextStyle;

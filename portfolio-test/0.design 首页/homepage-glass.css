@@ -265,15 +265,5 @@
 .faq-intro .highlight:after{background:#ffe34d}
 .faq-intro .button.outline:hover{background:#dcecff;color:var(--ink)}
 
-/* Frosted previews are pre-rendered textures, avoiding live backdrop sampling
-   across full-size moving cards. Only transform and opacity change per frame. */
-.hero[data-hero-style] .hero-preview .preview-image:after,
-.hero[data-hero-style] .hero-preview[data-plane-rank="3"]:not(.is-plane-active) .preview-image:after{
-  background:var(--frosted-preview) center top / cover no-repeat;
-  backdrop-filter:none;-webkit-backdrop-filter:none;
-  box-shadow:none;
-  will-change:opacity;
-  transform:translateZ(0);
-}
-.hero[data-hero-style] .hero-preview:not(.is-plane-active) .preview-image img{opacity:1}
-.hero[data-hero-style] .hero-preview .preview-image img{transition:none}
+/* Keep each card on one transform timeline during rotation. */
+.hero.is-plane-switching .hero-preview{transition:none!important}
