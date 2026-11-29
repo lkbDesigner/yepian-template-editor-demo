@@ -4,34 +4,6 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 1001px)');
   const motionOK = () => !reducedMotion.matches;
-  const cards = [...document.querySelectorAll('.inspiration-item')];
-  const more = document.getElementById('gallery-more');
-  const count = document.getElementById('gallery-count');
-  let limit = 6;
-  function renderGallery() {
-    let matches = 0, shown = 0;
-    cards.forEach(card => {
-      const visible = matches++ < limit;
-      card.hidden = !visible;
-      if (visible) shown++;
-    });
-    document.getElementById('empty-state').hidden = matches > 0;
-    more.hidden = matches <= limit;
-    count.textContent = `已展示 ${shown} / ${matches} 个作品集案例`;
-  }
-  more.addEventListener('click', () => {
-    const last = cards.filter(c => !c.hidden).at(-1);
-    limit += 9;
-    renderGallery();
-    const next = cards.slice(cards.indexOf(last) + 1).find(c => !c.hidden);
-    if (next) next.querySelector('a').focus({ preventScroll: true });
-    if (motionOK()) cards.slice(cards.indexOf(last) + 1).filter(c => !c.hidden).forEach((card, i) => {
-      card.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], {
-        duration: 380, delay: i * 35, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'
-      });
-    });
-  });
-  renderGallery();
   document.querySelector('.back-top').addEventListener('click', () => {
     document.querySelector('.brand').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
