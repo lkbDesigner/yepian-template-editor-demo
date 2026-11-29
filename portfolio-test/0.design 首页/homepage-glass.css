@@ -262,5 +262,5 @@
 .faq-section.grid-paper>.wrap{position:relative}
 
 /* FAQ accents remain cool against the pale blue grid. */
-.faq-intro .highlight:after{background:linear-gradient(100deg,#adcfff 0%,#bdc3ff 48%,#ceb5ff 100%)}
+.faq-intro .highlight:after{background:#ffe34d}
 .faq-intro .button.outline:hover{background:#dcecff;color:var(--ink)}
