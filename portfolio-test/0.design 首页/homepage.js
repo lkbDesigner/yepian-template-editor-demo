@@ -4,6 +4,23 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 1001px)');
   const motionOK = () => !reducedMotion.matches;
+  const templateSheet = document.getElementById('all-templates-sheet');
+  const galleryMore = document.getElementById('gallery-more');
+  galleryMore.addEventListener('click', () => {
+    templateSheet.showModal();
+    document.body.classList.add('has-template-sheet');
+    templateSheet.querySelector('.template-sheet-body').scrollTop = 0;
+  });
+  templateSheet.querySelector('.template-sheet-close').addEventListener('click', () => templateSheet.close());
+  templateSheet.addEventListener('click', event => {
+    if (event.target !== templateSheet) return;
+    const box = templateSheet.getBoundingClientRect();
+    if (event.clientY < box.top || event.clientY > box.bottom || event.clientX < box.left || event.clientX > box.right) templateSheet.close();
+  });
+  templateSheet.addEventListener('close', () => {
+    document.body.classList.remove('has-template-sheet');
+    galleryMore.focus({ preventScroll: true });
+  });
   document.querySelector('.back-top').addEventListener('click', () => {
     document.querySelector('.brand').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });

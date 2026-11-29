@@ -18,3 +18,20 @@
 @media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none}.feature{position:relative;top:auto;transform:none;will-change:auto}.hero-preview.left{transform:rotate(-5deg)}.hero-preview.right{transform:rotate(5deg)}.hero-preview.center{transform:none}.feature:after{opacity:0}}
 .demo-site{padding:20px 24px;background:radial-gradient(ellipse at top left,#655c18,transparent 70%),#141510;min-height:100%}.demo-site-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:8px;color:#959b86}.demo-site-nav strong{font-size:15px;color:white}.demo-site h3{font-size:25px;line-height:1.5;font-weight:500;margin-top:25px;letter-spacing:-.5px}.demo-site h3 span{color:var(--lime)}.demo-site p{font-size:8px;color:#a8ad9c;margin-top:12px}.demo-site-projects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}.demo-site-projects img{width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top;border-radius:5px}.demo-viewport[data-device=phone] .demo-site{padding:16px 12px}.demo-viewport[data-device=phone] .demo-site-nav{font-size:5px;gap:5px}.demo-viewport[data-device=phone] .demo-site-nav strong{font-size:12px}.demo-viewport[data-device=phone] .demo-site h3{font-size:19px;line-height:1.55;margin-top:21px;letter-spacing:0}.demo-viewport[data-device=phone] .demo-site p{font-size:6px}.demo-viewport[data-device=phone] .demo-site-projects{grid-template-columns:1fr;margin-top:18px}.faq-item summary{position:relative}.faq-item summary:after{content:''!important;width:12px;height:1px;background:currentColor;transform:none!important;flex-shrink:0}.faq-item summary:before{content:'';position:absolute;right:5.5px;top:50%;width:1px;height:12px;background:currentColor;transform:translateY(-50%) scaleY(1);transition:transform .25s}.faq-item[data-expanded=true] summary:before{transform:translateY(-50%) scaleY(0)}
 @media(max-width:700px){.experience-copy h2 br{display:initial}.experience-copy h2{font-size:29px}}
+
+/* Full template collection in a native, keyboard-accessible bottom sheet. */
+body.has-template-sheet{overflow:hidden}
+.template-sheet{position:fixed;inset:auto 0 0;width:min(1440px,100%);height:min(88dvh,960px);max-width:100%;max-height:calc(100dvh - 24px);margin:0 auto;padding:0;border:1px solid #e4e5df;border-bottom:0;border-radius:28px 28px 0 0;background:var(--paper,#fafaf9);color:var(--ink,#121512);box-shadow:0 -12px 60px #10151224;overflow:hidden}
+.template-sheet[open]{display:flex;flex-direction:column;animation:template-sheet-in .38s cubic-bezier(.2,.75,.2,1)}
+.template-sheet::backdrop{background:#11182066;backdrop-filter:blur(5px)}
+.template-sheet-handle{flex:none;width:44px;height:5px;border-radius:10px;background:#d4d6ce;margin:12px auto 0}
+.template-sheet-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 40px 24px;border-bottom:1px solid #e6e7e1}
+.template-sheet-header h2{font-size:30px;line-height:1.3;font-weight:600}
+.template-sheet-header p{margin-top:6px;font-size:14px;color:#797d73}
+.template-sheet-close{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #dedfd8;border-radius:50%;background:#fff;color:#242820;font-size:30px;line-height:1;transition:background .2s}
+.template-sheet-close:hover{background:#eeefe9}
+.template-sheet-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:32px 40px 48px}
+.template-sheet .inspiration-info h3{font-size:16px}.template-sheet .inspiration-info p{font-size:12px}
+@keyframes template-sheet-in{from{transform:translateY(100%);opacity:.65}to{transform:translateY(0);opacity:1}}
+@media(max-width:700px){.template-sheet{height:92dvh;border-radius:22px 22px 0 0}.template-sheet-header{padding:16px 20px 20px}.template-sheet-header h2{font-size:24px}.template-sheet-body{padding:24px 20px 36px}.template-sheet .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.template-sheet .inspiration-info h3{font-size:14px}.template-sheet .inspiration-info p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.template-sheet[open]{animation:none}}
