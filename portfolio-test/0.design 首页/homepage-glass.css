@@ -182,8 +182,8 @@
 /* Yellow announcement surface with a white NEW label. */
 .announcement{--lime:#ffffff;background:#ffe34d}
 
-/* Blue-violet emphasis under the hero title. */
-.hero h1 .highlight:after{background:linear-gradient(100deg,#adcfff 0%,#bdc3ff 48%,#ceb5ff 100%)}
+/* Bright yellow emphasis under the hero title. */
+.hero h1 .highlight:after{background:#ffe34d}
 
 /* Scheme 1: centered layers reveal above the front card; crop the lower portion. */
 .hero[data-hero-style=classic] .hero-showcase{
