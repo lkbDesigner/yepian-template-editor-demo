@@ -179,11 +179,12 @@
 .header-inner{position:relative}
 .site-header.is-scrolled::before{opacity:0}
 
-/* Yellow announcement surface with a white NEW label. */
-.announcement{--lime:#ffffff;background:#ffe34d}
+/* Shared fluorescent-green gradient for banner and title accents. */
+:root{--neon-gradient:linear-gradient(100deg,#dfff70 0%,#b9ff58 48%,#82f59c 100%)}
+.announcement{--lime:#ffffff;background:var(--neon-gradient)}
 
-/* Bright yellow emphasis under the hero title. */
-.hero h1 .highlight:after{background:#ffe34d}
+/* Fluorescent-green emphasis under the hero title. */
+.hero h1 .highlight:after{background:var(--neon-gradient)}
 
 /* Scheme 1: centered layers reveal above the front card; crop the lower portion. */
 .hero[data-hero-style=classic] .hero-showcase{
@@ -262,7 +263,7 @@
 .faq-section.grid-paper>.wrap{position:relative}
 
 /* FAQ accents remain cool against the pale blue grid. */
-.faq-intro .highlight:after{background:#ffe34d}
+.faq-intro .highlight:after{background:var(--neon-gradient)}
 .faq-intro .button.outline:hover{background:#dcecff;color:var(--ink)}
 
 /* Keep each card on one transform timeline during rotation. */
