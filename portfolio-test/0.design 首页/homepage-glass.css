@@ -179,11 +179,11 @@
 .header-inner{position:relative}
 .site-header.is-scrolled::before{opacity:0}
 
-/* Blue-to-violet announcement surface; retain the existing badge accent. */
-.announcement{--lime:#ffe34d;background:linear-gradient(100deg,#adcfff 0%,#bdc3ff 48%,#ceb5ff 100%)}
+/* Coordinate the announcement and NEW badge in the same blue-violet palette. */
+.announcement{--lime:#d7c8ff;background:linear-gradient(100deg,#adcfff 0%,#bdc3ff 48%,#ceb5ff 100%)}
 
-/* Match only the main hero title underline to the announcement yellow. */
-.hero h1 .highlight:after{background:#ffe34d}
+/* Match the hero underline to the announcement gradient. */
+.hero h1 .highlight:after{background:linear-gradient(100deg,#adcfff 0%,#bdc3ff 48%,#ceb5ff 100%)}
 
 /* Scheme 1: centered layers reveal above the front card; crop the lower portion. */
 .hero[data-hero-style=classic] .hero-showcase{
