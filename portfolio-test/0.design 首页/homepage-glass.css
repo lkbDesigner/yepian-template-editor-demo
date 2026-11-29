@@ -244,3 +244,19 @@
   backdrop-filter:blur(24px) saturate(115%);
   -webkit-backdrop-filter:blur(24px) saturate(115%);
 }
+
+/* Match the FAQ surface to the hero's soft blue background and fading grid. */
+.faq-section.grid-paper{
+  position:relative;
+  background-color:#fafbfd;
+  background-image:radial-gradient(ellipse 85% 90% at 49% 35%,#f3f5fb 0%,#f2f6fc 40%,#f6f8fc 75%,#fafbfd 100%);
+  background-size:100% 100%;
+}
+.faq-section.grid-paper::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(#7299dc1a 1px,transparent 1px),linear-gradient(90deg,#7299dc1a 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,rgba(0,0,0,.95) 42%,rgba(0,0,0,.35) 72%,transparent 100%);
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 0%,rgba(0,0,0,.95) 42%,rgba(0,0,0,.35) 72%,transparent 100%);
+}
+.faq-section.grid-paper>.wrap{position:relative}
