@@ -35,3 +35,8 @@ body.has-template-sheet{overflow:hidden}
 @keyframes template-sheet-in{from{transform:translateY(100%);opacity:.65}to{transform:translateY(0);opacity:1}}
 @media(max-width:700px){.template-sheet{height:92dvh;border-radius:22px 22px 0 0}.template-sheet-header{padding:16px 20px 20px}.template-sheet-header h2{font-size:24px}.template-sheet-body{padding:24px 20px 36px}.template-sheet .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.template-sheet .inspiration-info h3{font-size:14px}.template-sheet .inspiration-info p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.template-sheet[open]{animation:none}}
+
+/* Custom wordmark supplied for the homepage navigation. */
+.site-header .brand-wordmark{display:block;flex-shrink:0;width:132px;line-height:0}
+.site-header .brand-wordmark img{display:block;width:100%;height:auto}
+@media(max-width:700px){.site-header .brand-wordmark{width:100px}}
