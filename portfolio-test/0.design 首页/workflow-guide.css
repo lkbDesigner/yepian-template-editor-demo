@@ -1,0 +1,33 @@
+body.has-workflow-guide{overflow:hidden}
+.workflow-guide{padding:0;border:1px solid #ffffffb3;border-radius:28px;width:min(1160px,calc(100vw - 64px));height:min(860px,90dvh);max-height:90dvh;max-width:none;color:#171c25;background:#f8faff;box-shadow:0 32px 100px #14244c38;overflow:hidden}
+.workflow-guide[open]{display:flex;flex-direction:column}
+.workflow-guide::backdrop{background:#14203870;backdrop-filter:blur(7px)}
+.guide-header{display:flex;align-items:center;justify-content:space-between;padding:28px 36px 20px;gap:20px;background:#fff9;flex-shrink:0}
+.guide-kicker{font-size:10px;letter-spacing:2px;color:#7d879a;font-weight:600}
+.guide-header h2{font-size:23px;letter-spacing:-.6px;margin-top:8px}
+.guide-close{border:1px solid #dce3ee;background:#fff8;border-radius:50%;width:40px;height:40px;font-size:26px;line-height:1;color:#475569;flex-shrink:0}
+.guide-close:hover{background:#dcecff}
+.guide-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 36px 20px;flex-shrink:0;background:#fff9}
+.guide-nav button{display:flex;gap:10px;align-items:center;border:0;background:#edf1f7;color:#8490a3;border-radius:10px;padding:12px 16px;text-align:left;font-size:13px;transition:background .2s,color .2s}
+.guide-nav button span{font-size:11px;font-variant-numeric:tabular-nums}
+.guide-nav button[aria-current="step"]{background:linear-gradient(100deg,#dfff70,#b9ff58 48%,#82f59c);color:#17221b;font-weight:600}
+.guide-scroll{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#bccbe2 transparent;outline-offset:-4px}
+.guide-step{min-height:100%;display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:30px;padding:32px 36px;scroll-snap-align:start;scroll-snap-stop:always;background:radial-gradient(ellipse at 80% 50%,#e7eaff80,transparent 70%)}
+.guide-copy h3{font-size:clamp(25px,2.7vw,37px);line-height:1.4;letter-spacing:-1px;margin:18px 0}
+.guide-copy p{font-size:13px;line-height:1.9;color:#7a8493;max-width:320px}
+.guide-copy .guide-lead{font-size:16px;color:#46536a;margin-bottom:16px}
+.guide-step figure{margin:0;min-width:0;transform:rotate(-1deg)}
+.guide-step img{width:100%;height:auto;box-shadow:0 16px 32px #697fbb14;border-radius:20px}
+.guide-step figcaption{font-size:10px;color:#99a3b3;text-align:center;margin-top:10px}
+.guide-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 36px;background:#fff9;flex-shrink:0}
+.guide-position{font-size:13px;font-variant-numeric:tabular-nums;color:#6c7890}
+.guide-footer p{font-size:11px;color:#8c97a8}
+.guide-footer>div{display:flex;gap:8px}
+.guide-footer button{border:1px solid #dce3ee;border-radius:10px;padding:12px 20px;font-size:13px;background:#fff;color:#18202c}
+.guide-footer .guide-next,.guide-footer .guide-start{background:#15191f;color:#fff;border-color:#15191f;min-width:110px}
+.guide-footer button:hover{background:#dcecff;color:#18202c;border-color:#c8daf4}
+.guide-footer button:disabled{opacity:.3;cursor:default}
+@media(max-width:700px){.workflow-guide{width:calc(100vw - 20px);height:92dvh;max-height:92dvh;border-radius:20px}.guide-header{padding:20px 20px 16px}.guide-header h2{font-size:19px}.guide-nav{padding:0 16px 14px;gap:5px}.guide-nav button{display:flex;flex-direction:column;gap:5px;padding:9px 3px;font-size:11px}.guide-step{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:24px 22px}.guide-copy{width:100%}.guide-copy h3{font-size:26px;margin:10px 0}.guide-copy p{max-width:none;font-size:12px}.guide-copy .guide-lead{font-size:14px;margin-bottom:8px}.guide-step figure{width:100%;max-width:420px}.guide-footer{padding:14px 18px}.guide-footer p{display:none}.guide-footer button{padding:11px 17px}.guide-kicker{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.guide-nav button{transition:none}}
+@media(min-width:701px){.guide-step{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}.guide-step figure{height:100%;display:flex;flex-direction:column;justify-content:center;transform:none}.guide-step img{max-height:calc(100% - 24px);object-fit:contain;box-shadow:none;border-radius:14px}.guide-copy h3{font-size:clamp(25px,2.4vw,34px)}}
+@media(max-width:700px){.guide-step img{max-height:32dvh;object-fit:contain;box-shadow:none}.guide-step figure{transform:none}}

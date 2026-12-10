@@ -23,6 +23,7 @@
     schedulePlaneCycle();
     galleryMore.focus({ preventScroll: true });
   });
+  document.addEventListener('workflow-guide-state', () => schedulePlaneCycle());
   document.querySelector('.back-top').addEventListener('click', () => {
     document.querySelector('.brand').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -150,7 +151,7 @@
   function schedulePlaneCycle(delay = planeHoldTime) {
     clearTimeout(planeCycleTimer);
     planeCycleTimer = null;
-    if (schemeChanging || planeHovered || !planeVisible || !planeAssetsReady || templateSheet.open || document.hidden || !motionOK()) return;
+    if (schemeChanging || planeHovered || !planeVisible || !planeAssetsReady || document.querySelector('dialog[open]') || document.hidden || !motionOK()) return;
     planeCycleTimer = setTimeout(() => {
       const nextPlane = heroPlanes.find(plane => plane.dataset.planeRank === '2');
       activateHeroPlane(nextPlane);
