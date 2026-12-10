@@ -268,3 +268,26 @@
 
 /* Keep each card on one transform timeline during rotation. */
 .hero.is-plane-switching .hero-preview{transition:none!important}
+
+/* Give the announcement and animated portfolio scene a full first-screen presence. */
+.announcement{min-height:68px;padding-block:20px}
+@media(min-width:701px){
+  .hero{min-height:calc(100svh - 68px - var(--home-header-height,82px));padding-top:clamp(40px,6svh,72px)}
+  .hero[data-hero-style=glass] .hero-showcase{
+    --plane-scene-width:min(1280px,calc(100vw - 48px));
+    --plane-scene-height:760px;
+    width:calc(100% - 48px);max-width:1280px;
+    height:max(480px,calc(100svh - 460px));margin-top:48px;
+  }
+  .hero[data-hero-style=classic] .hero-showcase{
+    --stack-scene-width:min(1240px,calc(100vw - 72px));
+    width:calc(100% - 72px);max-width:1240px;
+    height:max(calc(var(--stack-scene-width) * .55),calc(100svh - 500px));margin-top:96px;
+  }
+}
+@media(max-width:700px){
+  .announcement{min-height:58px;padding-block:16px;line-height:1.7}
+  .hero{min-height:calc(100svh - 58px - var(--home-header-height,108px))}
+  .hero[data-hero-style=glass] .hero-showcase{height:max(290px,calc(100svh - 420px));--plane-center-y:185px;margin-top:45px}
+  .hero[data-hero-style=classic] .hero-showcase{height:max(calc(var(--stack-scene-width) * .7),calc(100svh - 450px));margin-top:64px}
+}
