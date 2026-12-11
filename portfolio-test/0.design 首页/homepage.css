@@ -40,3 +40,15 @@ body.has-template-sheet{overflow:hidden}
 .site-header .brand-wordmark{display:block;flex-shrink:0;width:132px;line-height:0}
 .site-header .brand-wordmark img{display:block;width:100%;height:auto}
 @media(max-width:700px){.site-header .brand-wordmark{width:100px}}
+
+/* Match the four-step guide while accommodating longer Chinese labels. */
+.quick-start{padding:44px 0 56px}
+.quick-start h2{font-size:22px;line-height:1.5;font-weight:500;color:#5b635e;margin-bottom:30px;letter-spacing:.02em}
+.quick-steps{list-style:none;margin:0 auto;padding:0;max-width:1100px;display:grid;grid-template-columns:.9fr 1.1fr 1.35fr 1.25fr;gap:36px;text-align:left}
+.quick-steps li{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;min-height:48px;color:#747b72}
+.quick-steps li:not(:last-child)::after{content:'→';position:absolute;right:-26px;top:50%;transform:translateY(-50%);font-size:16px;color:#b4bcb6;font-weight:400}
+.quick-steps b{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#edf3fc;color:#7d90ac;font-size:11px;font-weight:500;letter-spacing:.04em}
+.quick-steps span{font-size:17px;font-weight:500;line-height:1.6;overflow-wrap:anywhere}
+.quick-steps small{display:block;font-size:13px;font-weight:400;line-height:1.6;color:#92998f}
+@media(max-width:900px){.quick-steps{gap:26px}.quick-steps span{font-size:14px}.quick-steps small{font-size:11px}.quick-steps li{gap:8px}.quick-steps li:not(:last-child)::after{right:-19px}}
+@media(max-width:700px){.quick-start{padding:32px 0 36px}.quick-start h2{font-size:18px;margin-bottom:24px;letter-spacing:0}.quick-steps{grid-template-columns:1fr 1fr;max-width:420px;gap:24px 16px}.quick-steps li{justify-content:flex-start;align-items:center;min-height:48px;gap:10px}.quick-steps li:not(:last-child)::after{display:none}.quick-steps b{flex-basis:27px;height:27px;font-size:10px}.quick-steps span{font-size:13px}.quick-steps small{font-size:11px}}
