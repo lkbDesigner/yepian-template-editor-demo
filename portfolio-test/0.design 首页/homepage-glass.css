@@ -300,3 +300,8 @@
   .main-nav{top:68px}
   html{scroll-padding-top:85px}
 }
+
+/* Let the cropped scene reach the hero edge when its minimum height adds space. */
+.hero[data-hero-style=glass]{display:flex;flex-direction:column}
+.hero[data-hero-style=glass]>.hero-copy{flex:none}
+.hero[data-hero-style=glass]>.hero-showcase{flex-grow:1;flex-shrink:0}
