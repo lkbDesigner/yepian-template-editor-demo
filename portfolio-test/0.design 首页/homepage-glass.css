@@ -277,7 +277,7 @@
     --plane-scene-width:min(1280px,calc(100vw - 48px));
     --plane-scene-height:760px;
     width:calc(100% - 48px);max-width:1280px;
-    height:max(480px,calc(100svh - 460px));margin-top:48px;
+    height:max(400px,calc(100svh - 556px));margin-top:112px;
   }
   .hero[data-hero-style=classic] .hero-showcase{
     --stack-scene-width:min(1240px,calc(100vw - 72px));
