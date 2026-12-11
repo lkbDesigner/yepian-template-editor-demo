@@ -291,3 +291,12 @@
   .hero[data-hero-style=glass] .hero-showcase{height:max(290px,calc(100svh - 420px));--plane-center-y:185px;margin-top:45px}
   .hero[data-hero-style=classic] .hero-showcase{height:max(calc(var(--stack-scene-width) * .7),calc(100svh - 450px));margin-top:64px}
 }
+
+/* Single scheme: account actions stay right-aligned without an empty switch row. */
+.header-inner>.account-nav{margin-left:auto}
+@media(max-width:520px){
+  .header-inner{height:68px;grid-template-columns:auto 1fr;grid-template-rows:auto;row-gap:0;padding-block:10px}
+  .header-inner>.account-nav{margin-left:0;justify-self:end}
+  .main-nav{top:68px}
+  html{scroll-padding-top:85px}
+}
