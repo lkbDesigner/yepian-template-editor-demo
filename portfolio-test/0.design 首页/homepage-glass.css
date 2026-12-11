@@ -301,7 +301,8 @@
   html{scroll-padding-top:85px}
 }
 
-/* Let the cropped scene reach the hero edge when its minimum height adds space. */
+/* Keep the approved crop height; put spare space above the scene, not inside it. */
 .hero[data-hero-style=glass]{display:flex;flex-direction:column}
-.hero[data-hero-style=glass]>.hero-copy{flex:none}
-.hero[data-hero-style=glass]>.hero-showcase{flex-grow:1;flex-shrink:0}
+.hero[data-hero-style=glass]>.hero-copy{flex:none;margin-bottom:112px}
+.hero[data-hero-style=glass]>.hero-showcase{flex:none;margin-top:auto}
+@media(max-width:700px){.hero[data-hero-style=glass]>.hero-copy{margin-bottom:45px}}
