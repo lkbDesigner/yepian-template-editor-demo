@@ -14,7 +14,7 @@
 .hero[data-hero-style=glass] .hero-showcase{
   --plane-scene-height:650px;
   --plane-scene-width:min(1120px,100vw);
-  --plane-center-y:calc(var(--plane-scene-height) * .52);
+  --plane-center-y:calc(var(--plane-scene-height) * .52 - 12px);
   /* Crop the bottom without moving or resizing the original planes. */
   height:calc(var(--plane-center-y) + var(--plane-scene-width) * .06);
   clip-path:inset(-80px -100vw 0 -100vw);
@@ -288,7 +288,7 @@
 @media(max-width:700px){
   .announcement{min-height:58px;padding-block:16px;line-height:1.7}
   .hero{min-height:calc(100svh - 58px - var(--home-header-height,108px))}
-  .hero[data-hero-style=glass] .hero-showcase{height:max(290px,calc(100svh - 420px));--plane-center-y:185px;margin-top:45px}
+  .hero[data-hero-style=glass] .hero-showcase{height:max(290px,calc(100svh - 420px));--plane-center-y:177px;margin-top:45px}
   .hero[data-hero-style=classic] .hero-showcase{height:max(calc(var(--stack-scene-width) * .7),calc(100svh - 450px));margin-top:64px}
 }
 
