@@ -1,7 +1,8 @@
 (() => {
   'use strict';
   const dialog = document.getElementById('workflow-guide');
-  const opener = document.querySelector('[data-workflow-guide]');
+  const openers = [...document.querySelectorAll('[data-workflow-guide]')];
+  let opener = null;
   const scroll = dialog.querySelector('.guide-scroll');
   const steps = [...dialog.querySelectorAll('.guide-step')];
   const tabs = [...dialog.querySelectorAll('[data-guide-index]')];
@@ -27,14 +28,15 @@
     scroll.scrollTo({ top: target.offsetTop - steps[0].offsetTop,
       behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
   }
-  opener.addEventListener('click', event => {
+  openers.forEach(trigger => trigger.addEventListener('click', event => {
     event.preventDefault();
+    opener = trigger;
     dialog.showModal();
     document.body.classList.add('has-workflow-guide');
     document.dispatchEvent(new Event('workflow-guide-state'));
     go(0, false);
     select(0);
-  });
+  }));
   dialog.querySelector('.guide-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -44,7 +46,7 @@
   dialog.addEventListener('close', () => {
     document.body.classList.remove('has-workflow-guide');
     document.dispatchEvent(new Event('workflow-guide-state'));
-    opener.focus({ preventScroll: true });
+    opener?.focus({ preventScroll: true });
   });
   tabs.forEach((tab, index) => tab.addEventListener('click', () => go(index)));
   previous.addEventListener('click', () => go(active - 1));
