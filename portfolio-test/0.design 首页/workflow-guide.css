@@ -9,7 +9,7 @@ body.has-workflow-guide{overflow:hidden}
 .guide-close:hover{background:#dcecff}
 .guide-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 36px 20px;flex-shrink:0;background:#fff9}
 .guide-nav button{display:flex;gap:10px;align-items:center;border:0;background:#edf1f7;color:#8490a3;border-radius:10px;padding:12px 16px;text-align:left;font-size:13px;transition:background .2s,color .2s}
-.guide-nav button span{font-size:11px;font-variant-numeric:tabular-nums}
+.guide-nav button>span:first-child{font-size:11px;font-variant-numeric:tabular-nums}
 .guide-nav button[aria-current="step"]{background:linear-gradient(100deg,#dfff70,#b9ff58 48%,#82f59c);color:#17221b;font-weight:600}
 .guide-scroll{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#bccbe2 transparent;outline-offset:-4px}
 .guide-step{min-height:100%;display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:30px;padding:32px 36px;scroll-snap-align:start;scroll-snap-stop:always;background:radial-gradient(ellipse at 80% 50%,#e7eaff80,transparent 70%)}
@@ -31,3 +31,8 @@ body.has-workflow-guide{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.guide-nav button{transition:none}}
 @media(min-width:701px){.guide-step{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}.guide-step figure{height:100%;display:flex;flex-direction:column;justify-content:center;transform:none}.guide-step img{max-height:calc(100% - 24px);object-fit:contain;box-shadow:none;border-radius:14px}.guide-copy h3{font-size:clamp(25px,2.4vw,34px)}}
 @media(max-width:700px){.guide-step img{max-height:32dvh;object-fit:contain;box-shadow:none}.guide-step figure{transform:none}}
+
+.guide-nav button{min-width:0;min-height:58px}
+.guide-nav button>span:first-child{flex-shrink:0}
+.guide-nav-title{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:700px){.guide-nav button{min-height:78px;justify-content:center}.guide-nav-title{font-size:11px;text-align:center}}
