@@ -264,7 +264,7 @@
 
 /* FAQ accents remain cool against the pale blue grid. */
 .faq-intro .highlight:after{background:var(--neon-gradient)}
-.faq-intro .button.outline:hover{background:#dcecff;color:var(--ink)}
+.faq-intro .button.outline:hover{background:#efffdc;color:var(--ink)}
 
 /* Keep each card on one transform timeline during rotation. */
 .hero.is-plane-switching .hero-preview{transition:none!important}
