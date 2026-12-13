@@ -36,3 +36,10 @@ body.has-workflow-guide{overflow:hidden}
 .guide-nav button>span:first-child{flex-shrink:0}
 .guide-nav-title{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:700px){.guide-nav button{min-height:78px;justify-content:center}.guide-nav-title{font-size:11px;text-align:center}}
+
+/* Align each desktop text block with the top of its illustration. */
+@media(min-width:701px){
+  .guide-step{align-items:start}
+  .guide-step figure{justify-content:flex-start}
+  .guide-step img{object-position:center top}
+}
