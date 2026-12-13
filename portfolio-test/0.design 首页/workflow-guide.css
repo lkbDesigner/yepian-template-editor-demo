@@ -43,3 +43,6 @@ body.has-workflow-guide{overflow:hidden}
   .guide-step figure{justify-content:flex-start}
   .guide-step img{object-position:center top}
 }
+
+.guide-upload-options{margin:0;padding-left:1.2em;max-width:360px;color:#46536a;font-size:16px;line-height:1.9}.guide-upload-options li+li{margin-top:12px}
+@media(max-width:700px){.guide-upload-options{font-size:14px;max-width:none}.guide-upload-options li+li{margin-top:8px}}
