@@ -16,3 +16,6 @@ body:before{display:none}
 .library-status-tabs{border-bottom:0}
 .empty{background:transparent;border:0;border-radius:0;box-shadow:none}
 @media(max-width:700px){.library-nav{min-height:88px}.library-nav .library-heading{padding:0}.library-heading h1{white-space:nowrap}}
+
+.library-back{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;padding:0;color:var(--ink)}
+.library-back svg{display:block;width:28px;height:20px}
