@@ -214,10 +214,12 @@ window.PortfolioGitHub={enterEditor,logout,accountSession,async adminSession(){a
 document.querySelectorAll('[data-my-templates]').forEach(button=>button.addEventListener('click',()=>beginEditing(new URL('../0.design 首页/my-templates.html',templateBase).href,{workspace:true})));
 document.querySelectorAll('[data-admin-reviews]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();beginEditing(new URL('../0.design 首页/admin-reviews.html',templateBase).href);}));
 document.querySelectorAll('[data-account-login]').forEach(button=>{
+ if(!button.parentElement.querySelector('[data-account-user]')){
  const group=document.createElement('span');group.dataset.accountUser='';group.className='account-user';group.hidden=true;
  const number=document.createElement('span');number.dataset.accountPhone='';group.append(number);
  const badge=document.createElement('small');badge.dataset.accountRole='';badge.hidden=true;group.append(badge);
  const out=document.createElement('button');out.type='button';out.textContent='退出登录';out.dataset.accountLogout='';group.append(out);button.before(group);
+ }
  button.addEventListener('click',loginOnHome);
 });
 document.querySelectorAll('[data-account-logout]').forEach(button=>button.addEventListener('click',async()=>{
