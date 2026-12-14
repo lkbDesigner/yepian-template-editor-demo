@@ -30,7 +30,7 @@ function render(items){
  statusTabs.forEach(tab=>{const selected=tab.dataset.templateStatus===activeStatus;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;tab.querySelector('.status-count').textContent=counts[tab.dataset.templateStatus];});
  $('#templates').setAttribute('aria-labelledby','status-tab-'+activeStatus);
  items=items.filter(item=>statusGroup(item)===activeStatus);
- $('#templates').replaceChildren();$('#count').textContent=items.length+' 个模板';$('#empty').hidden=items.length>0;$('#storage-note').hidden=!allItems.length;
+ $('#templates').replaceChildren();$('#count').textContent=items.length+' 个模板';$('#empty').hidden=items.length>0;
  if(!items.length){
   $('#empty h2').textContent=activeStatus==='draft'?'还没有保存的草稿':'暂无'+statusLabels[activeStatus]+'的模板';
   $('#empty p').textContent=({draft:'选择喜欢的模板，保存后即可在这里继续编辑。',review:'提交作品后，可在这里查看生成进度。',ready:'作品集生成完成后，会显示在这里，确认后即可发布。',published:'发布作品集后，可在这里查看已上线的网站。'})[activeStatus];
@@ -53,7 +53,7 @@ function render(items){
  }
 }
 async function load(){
- if(loading)return;loading=true;$('#error').hidden=true;$('#notice').hidden=true;$('#templates').replaceChildren();$('#empty').hidden=true;$('#storage-note').hidden=true;$('#count').textContent='正在读取模板…';
+ if(loading)return;loading=true;$('#error').hidden=true;$('#notice').hidden=true;$('#templates').replaceChildren();$('#empty').hidden=true;$('#count').textContent='正在读取模板…';
  try{
   const owner=await PortfolioGitHub.accountSession();const admin=PortfolioGitHub.role==='admin';if(admin){document.querySelector('.library-heading>div>p:last-child').textContent='这里只显示你自己保存的模板，用户提交的作品请前往审核管理。';$('#empty h2').textContent='你还没有保存个人模板';$('#empty p').textContent='用户提交的作品位于审核管理。也可以选择新模板，制作你自己的作品集。';const entry=$('#empty a');entry.href='admin-reviews.html';entry.textContent='前往审核管理';}$('#logout').hidden=false;
   const saved=await PortfolioGitHub.list();
