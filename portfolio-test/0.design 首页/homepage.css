@@ -75,3 +75,8 @@ body.has-template-sheet{overflow:hidden}
 .faq-question-text{background-image:var(--neon-gradient);background-repeat:no-repeat;background-position:left bottom;background-size:0 3px;transition:background-size .2s ease}
 .faq-item summary:hover .faq-question-text,.faq-item summary:focus-visible .faq-question-text{background-size:100% 3px}
 @media(prefers-reduced-motion:reduce){.faq-question-text{transition:none}}
+
+/* Match the footer FAQ entry to the question hover treatment. */
+.footer-link-row a[href="#faq"]{background-image:var(--neon-gradient);background-repeat:no-repeat;background-position:left bottom;background-size:0 3px;transition:background-size .2s ease}
+.footer-link-row a[href="#faq"]:hover,.footer-link-row a[href="#faq"]:focus-visible{text-decoration:none;color:var(--ink);background-size:100% 3px}
+@media(prefers-reduced-motion:reduce){.footer-link-row a[href="#faq"]{transition:none}}
