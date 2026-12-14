@@ -80,3 +80,7 @@ body.has-template-sheet{overflow:hidden}
 .footer-link-row :is(a,button){background-image:var(--neon-gradient);background-repeat:no-repeat;background-position:left bottom;background-size:0 3px;transition:background-size .2s ease}
 .footer-link-row :is(a,button):hover,.footer-link-row :is(a,button):focus-visible{text-decoration:none;color:var(--ink);background-size:100% 3px}
 @media(prefers-reduced-motion:reduce){.footer-link-row :is(a,button){transition:none}}
+
+.announcement .arrow{display:inline-block;color:inherit;transition:transform .22s}
+.announcement:hover .arrow,.announcement:focus-visible .arrow{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.announcement .arrow{transition:none}.announcement:hover .arrow,.announcement:focus-visible .arrow{transform:none}}

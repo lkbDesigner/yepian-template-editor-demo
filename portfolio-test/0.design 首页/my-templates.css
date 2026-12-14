@@ -17,5 +17,13 @@ body:before{display:none}
 .empty{background:transparent;border:0;border-radius:0;box-shadow:none}
 @media(max-width:700px){.library-nav{min-height:88px}.library-nav .library-heading{padding:0}.library-heading h1{white-space:nowrap}}
 
-.library-back{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;padding:0;color:var(--ink)}
+.library-back{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;padding:0;color:inherit}
 .library-back svg{display:block;width:28px;height:20px}
+
+.library-back svg{transition:transform .22s}
+.library-back:hover svg,.library-back:focus-visible svg{transform:translateX(-4px)}
+.library-announcement{color:var(--ink)}
+.library-announcement>span:last-child{display:inline-block;font-size:20px;color:inherit;transition:transform .22s}
+.library-announcement:hover>span:last-child,.library-announcement:focus-visible>span:last-child{transform:translateX(4px)}
+@media(max-width:700px){.library-announcement>span:last-child{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.library-back svg,.library-announcement>span:last-child{transition:none}.library-back:hover svg,.library-back:focus-visible svg,.library-announcement:hover>span:last-child,.library-announcement:focus-visible>span:last-child{transform:none}}
