@@ -46,3 +46,7 @@ body.has-workflow-guide{overflow:hidden}
 
 .guide-upload-options{margin:0;padding-left:1.2em;max-width:360px;color:#46536a;font-size:16px;line-height:1.9}.guide-upload-options li+li{margin-top:12px}
 @media(max-width:700px){.guide-upload-options{font-size:14px;max-width:none}.guide-upload-options li+li{margin-top:8px}}
+
+/* Separate export support from the upload-method list. */
+.guide-copy .guide-upload-options+.guide-lead{margin:28px 0 0}
+@media(max-width:700px){.guide-copy .guide-upload-options+.guide-lead{margin-top:24px}}
