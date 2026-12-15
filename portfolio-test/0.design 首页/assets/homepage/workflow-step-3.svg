@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520"><defs><linearGradient id="bg"><stop stop-color="#e4efff"/><stop offset="1" stop-color="#eee4ff"/></linearGradient><linearGradient id="lime"><stop stop-color="#dfff70"/><stop offset="1" stop-color="#82f59c"/></linearGradient></defs><g font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect x="0" y="0" width="800" height="520" rx="28" fill="url(#bg)" stroke="none"/><rect x="44" y="35" width="712" height="451" rx="18" fill="#ffffff" stroke="none"/><rect x="44" y="35" width="712" height="46" rx="18" fill="#f9fafc" stroke="none"/><text x="68" y="64" font-size="16" fill="#171c25" font-weight="700">轻松搭</text><text x="76" y="120" font-size="23" fill="#171c25" font-weight="700">上传作品，AI自动生成作品集</text><rect x="76" y="165" width="648" height="290" rx="28" fill="#f8f9fd" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520"><defs><linearGradient id="bg"><stop stop-color="#e4efff"/><stop offset="1" stop-color="#eee4ff"/></linearGradient><linearGradient id="lime"><stop stop-color="#dfff70"/><stop offset="1" stop-color="#82f59c"/></linearGradient></defs><g font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect x="0" y="0" width="800" height="520" rx="28" fill="url(#bg)" stroke="none"/><rect x="44" y="35" width="712" height="451" rx="18" fill="#ffffff" stroke="none"/><rect x="44" y="35" width="712" height="46" rx="18" fill="#f9fafc" stroke="none"/><text x="68" y="64" font-size="16" fill="#171c25" font-weight="700">轻松搭</text><text x="76" y="121" font-size="23" fill="#171c25" font-weight="700">上传作品，AI自动生成作品集</text><rect x="76" y="165" width="648" height="290" rx="28" fill="#f8f9fd" stroke="none"/>
 <rect x="374" y="194" width="52" height="36" rx="18" fill="url(#lime)"/>
 <path d="M400 200 Q402 209 410 212 Q402 214 400 224 Q398 214 390 212 Q398 209 400 200Z" fill="#171c25"/>
 <text x="400" y="253" text-anchor="middle" font-size="17" fill="#171c25" font-weight="700">AI生成作品集</text>
@@ -6,19 +6,19 @@
 <rect width="720" height="400" fill="#fff"/>
 <text x="28" y="35" font-size="19" font-weight="700" fill="#171c25">上传资料</text>
 <text x="28" y="63" font-size="12" fill="#7b8594">作品链接与作品文档</text>
-<rect x="28" y="85" width="664" height="44" rx="8" fill="#f8f9fd"/>
-<path d="M47 109l7-7m-4-3 4-4a5 5 0 017 7l-4 4m-5-3-4 4a5 5 0 007 7l4-4" fill="none" stroke="#7e98db" stroke-width="1.7" stroke-linecap="round"/>
-<text x="78" y="113" font-size="13" fill="#65758e">figma.com/design/portfolio-project</text>
-<rect x="28" y="147" width="318" height="75" rx="10" fill="#f8f9fd"/>
-<rect x="374" y="147" width="318" height="75" rx="10" fill="#f8f9fd"/>
-<rect x="44" y="164" width="38" height="40" rx="7" fill="#e4edff"/>
-<path d="M54 174h14m-14 6h18m-18 6h18m-18 6h11" stroke="#8196bc" stroke-width="1.5" stroke-linecap="round"/>
-<text x="96" y="179" font-size="13" fill="#171c25" font-weight="600">项目说明.pdf</text>
-<text x="96" y="201" font-size="11" fill="#7b8594">已上传</text>
-<rect x="390" y="164" width="38" height="40" rx="7" fill="#e9e6fc"/>
-<path d="M398 192l8-10 6 6 7-13v20h-21Z" fill="#a69acc"/>
-<circle cx="402" cy="175" r="3" fill="#a69acc"/>
-<text x="442" y="179" font-size="13" fill="#171c25" font-weight="600">作品截图.png</text>
-<text x="442" y="201" font-size="11" fill="#7b8594">已上传</text>
-<rect x="28" y="241" width="664" height="120" rx="10" fill="#f8f9fd"/>
+<rect x="28" y="103" width="664" height="44" rx="8" fill="#f8f9fd"/>
+<path d="M47 127l7-7m-4-3 4-4a5 5 0 017 7l-4 4m-5-3-4 4a5 5 0 007 7l4-4" fill="none" stroke="#7e98db" stroke-width="1.7" stroke-linecap="round"/>
+<text x="78" y="131" font-size="13" fill="#65758e">figma.com/design/portfolio-project</text>
+<rect x="28" y="165" width="318" height="75" rx="10" fill="#f8f9fd"/>
+<rect x="374" y="165" width="318" height="75" rx="10" fill="#f8f9fd"/>
+<rect x="44" y="182" width="38" height="40" rx="7" fill="#e4edff"/>
+<path d="M54 192h14m-14 6h18m-18 6h18m-18 6h11" stroke="#8196bc" stroke-width="1.5" stroke-linecap="round"/>
+<text x="96" y="197" font-size="13" fill="#171c25" font-weight="600">项目说明.pdf</text>
+<text x="96" y="219" font-size="11" fill="#7b8594">已上传</text>
+<rect x="390" y="182" width="38" height="40" rx="7" fill="#e9e6fc"/>
+<path d="M398 210l8-10 6 6 7-13v20h-21Z" fill="#a69acc"/>
+<circle cx="402" cy="193" r="3" fill="#a69acc"/>
+<text x="442" y="197" font-size="13" fill="#171c25" font-weight="600">作品截图.png</text>
+<text x="442" y="219" font-size="11" fill="#7b8594">已上传</text>
+<rect x="28" y="259" width="664" height="120" rx="10" fill="#f8f9fd"/>
 </svg></g></svg>
